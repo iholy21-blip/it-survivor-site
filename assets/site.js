@@ -109,7 +109,7 @@ var APPS = [
   {
     id: 'saju', cat: 'life', home: true, name: '신년운세', url: 'life/saju.html',
     img: 'img/saju.jpg', alt: '한옥 창살 그림자가 드리운 탁자 위 새 달력과 붉은 도자기 양',
-    line: '재물·직업·사업·연애 네 가지 점수로 2027년 운세를 봅니다', tag: '이름·생년월일 · 재미로'
+    line: '건강·재물·직업·사업·연애 다섯 가지 점수로 2027년 운세를 봅니다', tag: '이름·생년월일 · 재미로'
   }
 ];
 
