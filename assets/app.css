@@ -48,6 +48,14 @@
   --accent: #7b4fd6; --accent-text: #c3a6ff; --accent-ink: #ffffff; --accent-deep: #5b34b0; --accent-soft: #ece4fb;
   --card: #f5f2fc; --rcard-img: url("../img/digital.jpg");
 }
+.app[data-app="job"] {
+  --accent: #2c6e8a; --accent-text: #9fd0e6; --accent-ink: #ffffff; --accent-deep: #1d5670; --accent-soft: #dcecf3;
+  --card: #f1f6f8; --rcard-img: url("../img/job.jpg");
+}
+.app[data-app="rest"] {
+  --accent: #a8673c; --accent-text: #f0bf96; --accent-ink: #ffffff; --accent-deep: #8a4f28; --accent-soft: #f6e6da;
+  --card: #faf4ef; --rcard-img: url("../img/rest.jpg");
+}
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -109,6 +117,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .intro-body { display: grid; gap: 18px; padding-block: 20px 0; }
 .chips { display: grid; gap: 8px; }
 .chips.c3 { grid-template-columns: repeat(3, 1fr); }
+.chips.c4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .chips.c5 { grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .chips div {
   background: var(--card-2); border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, .06);

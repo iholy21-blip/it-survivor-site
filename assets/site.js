@@ -102,6 +102,16 @@ var APPS = [
     line: '내 말투의 강점과 바꿔 말하기 예시를 보여 줍니다', tag: '10문항'
   },
   {
+    id: 'job', cat: 'life', name: '재취업 준비 점수', url: 'life/job.html',
+    img: 'img/job.jpg', alt: '창가 나무 책상 위 노트, 펜, 안경, 노트북, 찻잔과 화분',
+    line: '경력·배움·사람·생활 네 영역의 재취업 준비 정도를 보여 줍니다', tag: '12문항 · 3분'
+  },
+  {
+    id: 'rest', cat: 'life', name: '나의 휴식 유형', url: 'life/rest.html',
+    img: 'img/rest.jpg', alt: '창가 안락의자 위 니트 담요와 펼친 책, 옆 탁자의 찻잔',
+    line: '네 가지 유형 가운데 나에게 맞는 쉬는 방법을 알려 줍니다', tag: '10문항'
+  },
+  {
     id: 'fridge', cat: 'life', name: '냉장고 음식 만들기', url: 'life/fridge.html',
     img: 'img/fridge.jpg', alt: '나무 식탁 위에 놓인 계란, 양파, 대파, 두부',
     line: '있는 재료를 고르면 지금 만들 수 있는 요리를 찾아 줍니다', tag: '요리 20가지 · 재료만 고르면 끝'
