@@ -52,13 +52,17 @@
 
   App.initQuiz({
     questions: Q,
-    label: function (q, i) { return '질문 ' + (i + 1); },
+    multi: 2,
+    label: function (q, i) { return '질문 ' + (i + 1) + ' · 2개까지 고를 수 있어요'; },
     onDone: function (answers) {
       var score = {}, last = {};
       ORDER.forEach(function (k) { score[k] = 0; last[k] = -1; });
+      // 한 질문은 1점. 2개 골랐으면 0.5점씩 나눈다
       Q.forEach(function (q, i) {
-        var k = q.o[answers[i]][1];
-        score[k] += 1; last[k] = i;
+        answers[i].forEach(function (a) {
+          var k = q.o[a][1];
+          score[k] += 1 / answers[i].length; last[k] = i;
+        });
       });
       // 점수가 같으면 더 최근에 고른 유형이 앞
       var rank = ORDER.slice().sort(function (a, b) {

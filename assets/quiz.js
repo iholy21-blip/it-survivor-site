@@ -36,9 +36,12 @@
       ' style="width:' + Math.max(value, 3) + '%"></i></div><span>' + text + '</span></div>';
   }
 
-  // opt: { questions, label(q, i), onDone(answers) }
+  // opt: { questions, label(q, i), onDone(answers), multi }
+  // multi: 숫자를 주면 질문마다 그 개수까지 고르고 [다음]으로 넘긴다(페이지에 #nextBtn 필요).
+  //        이때 answers[i]는 고른 보기 번호의 배열. 주지 않으면 지금처럼 하나 고르면 바로 넘어간다.
   function initQuiz(opt) {
-    var Q = opt.questions, answers = [], cur = 0, locked = false;
+    var Q = opt.questions, answers = [], cur = 0, locked = false, multi = opt.multi || 0;
+    var isOn = function (i) { return multi ? (answers[cur] || []).indexOf(i) > -1 : answers[cur] === i; };
 
     function render(dir) {
       var q = Q[cur];
@@ -52,7 +55,8 @@
       q.o.forEach(function (o, i) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'opt' + (answers[cur] === i ? ' on' : '');
+        b.className = 'opt' + (multi ? ' multi' : '') + (isOn(i) ? ' on' : '');
+        if (multi) b.setAttribute('aria-pressed', isOn(i));
         var dot = document.createElement('span'); dot.className = 'dot';
         var txt = document.createElement('span'); txt.textContent = o[0];
         b.appendChild(dot); b.appendChild(txt);
@@ -64,19 +68,45 @@
       void card.offsetWidth;
       if (dir) card.classList.add(dir);
       locked = false;
+      if (multi) syncNext();
+    }
+
+    function syncNext() {
+      var n = $('nextBtn');
+      n.disabled = !(answers[cur] && answers[cur].length);
+      n.textContent = cur < Q.length - 1 ? '다음' : '결과 보기';
+    }
+
+    function next() {
+      if (cur < Q.length - 1) { cur++; render('fwd'); }
+      else { $('prog').style.width = '100%'; opt.onDone(answers); showView('resultView'); }
+    }
+
+    // 여러 개 고르기: 누르면 켜고 끄기. 이미 다 골랐으면 가장 먼저 고른 것을 빼고 새로 넣는다.
+    function toggle(i) {
+      var sel = (answers[cur] || []).slice(), at = sel.indexOf(i);
+      if (at > -1) sel.splice(at, 1);
+      else { sel.push(i); if (sel.length > multi) sel.shift(); }
+      answers[cur] = sel;
+      Array.prototype.forEach.call($('opts').children, function (c, k) {
+        c.classList.toggle('on', isOn(k)); c.setAttribute('aria-pressed', isOn(k));
+      });
+      syncNext();
     }
 
     function pick(i, el) {
+      if (multi) return toggle(i);
       if (locked) return;
       locked = true;
       answers[cur] = i;
       Array.prototype.forEach.call($('opts').children, function (c) { c.classList.remove('on'); });
       el.classList.add('on');
-      setTimeout(function () {
-        if (cur < Q.length - 1) { cur++; render('fwd'); }
-        else { $('prog').style.width = '100%'; opt.onDone(answers); showView('resultView'); }
-      }, 300);
+      setTimeout(next, 300);
     }
+
+    if (multi) $('nextBtn').addEventListener('click', function () {
+      if (answers[cur] && answers[cur].length) next();
+    });
 
     $('startBtn').addEventListener('click', function () {
       answers = []; cur = 0; render('fwd'); showView('quizView');
