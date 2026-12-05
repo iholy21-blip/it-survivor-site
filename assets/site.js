@@ -114,7 +114,7 @@ var APPS = [
   {
     id: 'ai', cat: 'life', name: '나의 AI 활용 유형', url: 'life/ai.html',
     img: 'img/ai.jpg', alt: '창가 책상 위 태블릿 속 AI 대화 화면과 찻잔, 메모지',
-    line: '네 가지 유형 가운데 나에게 맞는 AI 활용법을 알려 줍니다', tag: '10문항'
+    line: '네 가지 유형 가운데 나에게 맞는 AI 활용법을 알려 줍니다', tag: '10문항 · 2개까지 선택'
   },
   {
     id: 'fridge', cat: 'life', name: '냉장고 음식 만들기', url: 'life/fridge.html',
