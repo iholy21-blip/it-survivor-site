@@ -112,6 +112,11 @@ var APPS = [
     line: '네 가지 유형 가운데 나에게 맞는 쉬는 방법을 알려 줍니다', tag: '10문항'
   },
   {
+    id: 'ai', cat: 'life', name: '나의 AI 활용 유형', url: 'life/ai.html',
+    img: 'img/ai.jpg', alt: '창가 책상 위 태블릿 속 AI 대화 화면과 찻잔, 메모지',
+    line: '네 가지 유형 가운데 나에게 맞는 AI 활용법을 알려 줍니다', tag: '10문항'
+  },
+  {
     id: 'fridge', cat: 'life', name: '냉장고 음식 만들기', url: 'life/fridge.html',
     img: 'img/fridge.jpg', alt: '나무 식탁 위에 놓인 계란, 양파, 대파, 두부',
     line: '있는 재료를 고르면 지금 만들 수 있는 요리를 찾아 줍니다', tag: '요리 20가지 · 재료만 고르면 끝'
