@@ -5,7 +5,8 @@
      detail: { when: '이런 때 쓰세요', how: [이렇게 쓰세요], result: '결과는 이렇게(없으면 생략)', note: [알아두세요] } */
 var CATS = {
   dog: { name: '노견 케어', desc: '기록·검사·식단·마음 돌봄 도구입니다. 진단이 아닌 참고용입니다.' },
-  life: { name: '생활 테스트', desc: '노후 준비, 돈 쓰는 습관, 말투, 디지털 생활, 그리고 2027년 운세까지.' }
+  life: { name: '생활 테스트', desc: '노후 준비, 돈 쓰는 습관, 말투, 디지털 생활, 그리고 2027년 운세까지.' },
+  web: { name: '웹사이트', desc: '손님 말 조사부터 설계, 제작까지 해 본 가상 회사 홈페이지입니다.' }
 };
 
 var APPS = [
@@ -112,11 +113,6 @@ var APPS = [
     line: '네 가지 유형 가운데 나에게 맞는 쉬는 방법을 알려 줍니다', tag: '10문항'
   },
   {
-    id: 'ai', cat: 'life', name: '나의 AI 활용 유형', url: 'life/ai.html',
-    img: 'img/ai.jpg', alt: '창가 책상 위 태블릿 속 AI 대화 화면과 찻잔, 메모지',
-    line: '네 가지 유형 가운데 나에게 맞는 AI 활용법을 알려 줍니다', tag: '10문항 · 2개까지 선택'
-  },
-  {
     id: 'fridge', cat: 'life', name: '냉장고 음식 만들기', url: 'life/fridge.html',
     img: 'img/fridge.jpg', alt: '나무 식탁 위에 놓인 계란, 양파, 대파, 두부',
     line: '있는 재료를 고르면 지금 만들 수 있는 요리를 찾아 줍니다', tag: '요리 20가지 · 재료만 고르면 끝'
@@ -125,6 +121,11 @@ var APPS = [
     id: 'saju', cat: 'life', home: true, name: '신년운세', url: 'life/saju.html',
     img: 'img/saju.jpg', alt: '한옥 창살 그림자가 드리운 탁자 위 새 달력과 붉은 도자기 양',
     line: '재물·직업·사업·연애·건강 다섯 가지 점수로 2027년 운세를 봅니다', tag: '이름·생년월일 · 재미로'
+  },
+  {
+    id: 'achim', cat: 'web', home: true, name: '아침결 (가상 샘플)', url: 'web/achim/',
+    img: 'img/web-achim.jpg', alt: '사무실 사진 위에 큰 제목이 있는 청소 회사 홈페이지 첫 화면',
+    line: '사무실 정기청소 회사 홈페이지. AI가 읽기 좋은 구조(GEO)로 만들었습니다', tag: '실제 회사가 아닙니다'
   }
 ];
 
@@ -132,7 +133,7 @@ function card(a) {
   return '<a class="card" href="' + (a.detail ? '#app-' + a.id : a.url) + '"' + (a.detail ? ' data-pop="' + a.id + '"' : '') + ' data-cat="' + a.cat + '">' +
     '<div class="thumb"><img src="' + a.img + '" alt="' + a.alt + '" loading="lazy"></div>' +
     '<div class="txt"><h3 class="name">' + a.name + '</h3><p class="desc">' + a.line + '</p>' +
-    '<p class="tag">' + a.tag + '</p><span class="go">' + (a.detail ? '자세히 보기' : '해 보기') + ' &gt;</span></div></a>';
+    '<p class="tag">' + a.tag + '</p><span class="go">' + (a.detail ? '자세히 보기' : a.cat === 'web' ? '구경하기' : '해 보기') + ' &gt;</span></div></a>';
 }
 
 function list(arr, cls) {
@@ -152,7 +153,7 @@ function list(arr, cls) {
   document.body.insertAdjacentHTML('beforeend',
     '<section class="sec contact wrap" id="contact">' +
       '<div class="sec-head"><span>Contact</span></div>' +
-      '<h2>써 보고 불편한 점을<br>알려 주세요</h2><p class="info">내용 오류 제보, 있었으면 하는 앱 제안 모두 메일로 받습니다.</p>' +
+      '<h2>홈페이지가 필요하면<br>편하게 물어보세요</h2><p class="info">홈페이지 제작 문의, 앱 오류 제보, 있었으면 하는 앱 제안 모두 메일로 받습니다.</p>' +
       '<a class="btn" href="mailto:itsurvivaldata@gmail.com">메일 보내기 &gt;</a>' +
     '</section>' +
     '<footer class="site-foot wrap"><p>© 2026 25년차 IT생존러</p><p>이 사이트는 AI의 도움을 받아 만들었고, 이미지는 AI로 생성했습니다.</p><p>건강 관련 앱은 진단이 아닌 참고용입니다.</p>' +
