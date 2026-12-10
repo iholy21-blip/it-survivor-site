@@ -131,6 +131,11 @@ var APPS = [
     id: 'salim', cat: 'web', home: true, name: '살림도면 (가상 샘플)', url: 'web/salim/',
     img: 'img/web-salim.jpg', alt: '거실 사진 위에 큰 제목이 있는 인테리어 회사 홈페이지 첫 화면',
     line: '24평 부분 인테리어 회사 홈페이지. 견적서 빈칸이 채워지고, 타일을 걷어 방수층을 봅니다', tag: '실제 회사가 아닙니다'
+  },
+  {
+    id: 'miri', cat: 'web', home: true, name: '미리세무회계 (가상 샘플)', url: 'web/miri/',
+    img: 'img/web-miri.jpg', alt: '꽃집 사진 위에 큰 제목이 있는 세무사무소 홈페이지 첫 화면',
+    line: '1인 사업자 세무사무소 홈페이지. 개업한 달을 고르면 첫해 세금 일정이 나옵니다', tag: '실제 회사가 아닙니다'
   }
 ];
 
