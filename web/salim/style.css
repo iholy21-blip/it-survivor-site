@@ -94,6 +94,7 @@ html.menu-open { overflow: hidden; }
 .hero h1 .ln { position: relative; display: block; }
 .hero h1 .sh { animation: sharp 1.8s var(--ease) both; animation-delay: calc(.2s + var(--i) * .45s); }
 .hero h1 .soft { position: absolute; inset: 0; filter: blur(14px); animation: soft 1.8s var(--ease) both; animation-delay: calc(.2s + var(--i) * .45s); }
+.hero h1 .soft::before { content: attr(data-t); }
 @keyframes sharp { 0%, 35% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes soft { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
 .hero .stage { animation: fade 1s var(--ease) both; animation-delay: 1.5s; }
