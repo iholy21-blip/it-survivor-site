@@ -17,6 +17,16 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && mnav.classList.contains('open')) { setMenu(false); burger.focus(); } });
   matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
+  // 스크롤 등장: 움직임 줄이기가 아니면 html.motion을 켜고, 화면 90% 선 위로 올라온 제목·사진에 .in
+  // (지나쳐 버린 것도 함께 켜서, 메뉴로 건너뛰어도 덮개가 남지 않음)
+  const pend = new Set();
+  const reveal = () => pend.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.9) { el.classList.add('in'); pend.delete(el); } });
+  if (!rm.matches) {
+    document.documentElement.classList.add('motion');
+    $$('main h2').forEach((h) => { h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((t, i) => `<span class="ml" style="--l:${i}"><span>${t}</span></span>`).join(''); });
+    $$('main h2, .cov').forEach((el) => pend.add(el));
+  }
+
   // 진해지는 문장: 단어로 나눠 스크롤한 만큼 진하게
   const say = $('#say');
   say.innerHTML = say.textContent.trim().split(/\s+/).map((w) => `<span class="wd">${w}</span>`).join(' ');
@@ -64,7 +74,7 @@
   };
 
   let ticking = false;
-  const tick = () => { ticking = false; if (!rm.matches) { drawHero(); drawSay(); drawPlan(); drawSheet(); } };
+  const tick = () => { ticking = false; if (!rm.matches) { reveal(); drawHero(); drawSay(); drawPlan(); drawSheet(); } };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', () => { setGutter(); lastHK = -1; tick(); });
   setGutter();
@@ -182,7 +192,7 @@
   const pin = () => {
     words.forEach((w) => w.classList.add('on'));
     rows.forEach((li) => li.classList.add('on'));
-    paper.classList.add('started'); cnt.textContent = rows.length; bar.style.width = '100%';
+    document.documentElement.classList.remove('motion'); paper.classList.add('started'); cnt.textContent = rows.length; bar.style.width = '100%';
     heroBox.style.setProperty('--k', 0); cus.forEach((c) => { c.textContent = c.dataset.to; });
     drag = null; if (p > 0 && p < 1) { cancelAnimationFrame(raf); raf = 0; finish(); }
   };

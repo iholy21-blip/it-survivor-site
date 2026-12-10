@@ -289,6 +289,15 @@ html.menu-open { overflow: hidden; }
 .foot .wrap { display: grid; gap: 6px; }
 .foot .logo { font-size: 18px; margin-bottom: 8px; color: var(--ink); }
 
+/* 스크롤 등장 (html.motion일 때만): 제목은 줄마다 틈에서 솟고, 사진은 덮개가 위에서부터 걷힘 */
+.motion .ml { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.motion .ml > span { display: block; transform: translateY(110%); transition: transform 1s var(--ease-out); transition-delay: calc(var(--l) * .1s); }
+.motion .in .ml > span { transform: none; }
+.motion .cov::before { content: ""; position: absolute; inset: 0; z-index: 4; background: var(--canvas); transform-origin: 50% 100%; transition: transform 1.2s var(--ease-out); pointer-events: none; }
+.motion .cov.in::before { transform: scaleY(0); }
+.motion .room.cov:nth-child(2)::before { transition-delay: .12s; }
+.motion .room.cov:nth-child(3)::before { transition-delay: .24s; }
+
 /* 움직임 줄이기: 모두 끝난 상태로 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

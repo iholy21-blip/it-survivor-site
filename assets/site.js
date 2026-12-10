@@ -125,7 +125,7 @@ var APPS = [
   {
     id: 'achim', cat: 'web', home: true, name: '아침결 (가상 샘플)', url: 'web/achim/',
     img: 'img/web-achim.jpg', alt: '사무실 사진 위에 큰 제목이 있는 청소 회사 홈페이지 첫 화면',
-    line: '사무실 정기청소 회사 홈페이지. AI가 읽기 좋은 구조(GEO)로 만들었습니다', tag: '실제 회사가 아닙니다'
+    line: '사무실 정기청소 회사 홈페이지. 같은 담당자가 출근 전에 끝냅니다', tag: '실제 회사가 아닙니다'
   },
   {
     id: 'salim', cat: 'web', home: true, name: '살림도면 (가상 샘플)', url: 'web/salim/',
