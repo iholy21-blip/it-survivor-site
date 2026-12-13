@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2140">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>클래스 라이브</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef0f4;color:#1f2937;font-family:"Pretendard",-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:24px;margin:8px 0 4px}
+  .lead{color:#6b7280;font-size:14px;margin:0 0 18px}
+  .panel{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px}
+  .panel h2{font-size:17px;margin:0 0 12px}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  input,textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-family:inherit;color:#111;background:#fff}
+  textarea{resize:vertical;min-height:70px}
+  input:focus,textarea:focus{outline:none;border-color:#c9a25c}
+  .code-in{text-transform:uppercase;letter-spacing:6px;font-size:22px;text-align:center;font-weight:700}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:#1a2140;color:#fff;cursor:pointer;font-family:inherit;margin-top:14px}
+  .btn.gold{background:#d6ad68;color:#2a1f10}
+  .btn.line{background:#fff;color:#374151;border:1.5px solid #d1d5db}
+  .btn:disabled{opacity:.5;cursor:default}
+  .sm{font-size:13px;padding:8px 12px;border-radius:10px;width:auto;display:inline-block;margin:0}
+  .muted{color:#9ca3af;font-size:13px}
+  .err{color:#b91c1c;font-size:14px;min-height:18px;margin-top:8px}
+  .recent a{display:block;padding:10px 0;border-top:1px solid #f1f2f4;color:#1a2140;text-decoration:none;font-weight:600}
+  .recent a small{color:#9ca3af;font-weight:400;margin-left:6px}
+  /* 방 화면 */
+  .head{background:#1a2140;color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative}
+  .head .role{color:#e7b866;font-size:13px;font-weight:700}
+  .head h2{margin:4px 0 10px;font-size:22px}
+  .head .code{font-size:34px;font-weight:800;letter-spacing:8px}
+  .head .who{color:#cbd0dd;font-size:13px;margin-top:4px}
+  .head .leave{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:6px 10px;font-family:inherit;cursor:pointer}
+  .qr{display:none;background:#fff;border-radius:14px;padding:12px;margin-top:12px;text-align:center}
+  .qr svg{width:180px;height:180px}
+  .qr p{color:#6b7280;font-size:12px;margin:6px 0 0}
+  .head.show-qr .qr{display:block}
+  .tabs{display:flex;gap:6px;margin-bottom:12px}
+  .tabs button{flex:1;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#fff;color:#6b7280;cursor:pointer;font-family:inherit}
+  .tabs button[aria-pressed=true]{background:#1a2140;color:#fff}
+  .q{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px}
+  .q.done{opacity:.55}
+  .q .body{flex:1;min-width:0}
+  .q .text{white-space:pre-wrap;word-break:break-word;line-height:1.55}
+  .q .meta{color:#9ca3af;font-size:12px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .q .meta button{background:none;border:0;color:#6b7280;font-size:12px;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline}
+  .like{flex:0 0 52px;border:1.5px solid #e5e7eb;background:#fff;border-radius:12px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;color:#6b7280;font-size:15px}
+  .like.on{border-color:#d6ad68;background:#fbf3e3;color:#8a5a12}
+  .badge{background:#2f7d5b;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px}
+  .empty{text-align:center;color:#9ca3af;padding:28px 0}
+  .att{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #f1f2f4}
+  .att:first-child{border-top:0}
+  .count{font-size:30px;font-weight:800}
+  .hidden{display:none!important}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9}
+  .status{position:fixed;top:0;left:0;right:0;background:#b91c1c;color:#fff;text-align:center;font-size:13px;padding:6px;z-index:9}
+</style>
+</head>
+<body>
+<div class="status hidden" id="offline">인터넷 연결이 끊겼습니다. 다시 연결되면 자동으로 이어집니다.</div>
+<main>
+  <!-- 첫 화면 -->
+  <section id="home">
+    <h1>클래스 라이브</h1>
+    <p class="lead">수업 중 질문과 출석을 실시간으로. 가입 없이 방 코드로 들어옵니다.</p>
+
+    <div class="panel">
+      <h2>방 들어가기 <span class="muted">(수강생)</span></h2>
+      <label for="joinCode">방 코드</label>
+      <input id="joinCode" class="code-in" maxlength="5" placeholder="ABCDE" autocomplete="off">
+      <label for="myName">내 이름</label>
+      <input id="myName" maxlength="20" placeholder="예: 홍길동">
+      <button class="btn gold" id="joinBtn">들어가기</button>
+      <div class="err" id="joinErr"></div>
+    </div>
+
+    <div class="panel">
+      <h2>방 만들기 <span class="muted">(강사)</span></h2>
+      <label for="roomTitle">수업 이름</label>
+      <input id="roomTitle" maxlength="40" placeholder="예: AI·IoT 강사과정 12월 12일">
+      <button class="btn" id="createBtn">방 만들기</button>
+      <div class="err" id="createErr"></div>
+    </div>
+
+    <div class="panel recent hidden" id="recentBox">
+      <h2>최근 들어간 방</h2>
+      <div id="recent"></div>
+    </div>
+    <p class="muted" style="text-align:center" id="authState">연결 중…</p>
+  </section>
+
+  <!-- 방 화면 -->
+  <section id="room" class="hidden">
+    <div class="head" id="head">
+      <button class="leave" id="leaveBtn">나가기</button>
+      <div class="role" id="roleTag"></div>
+      <h2 id="rTitle"></h2>
+      <div class="code" id="rCode"></div>
+      <div class="who" id="rWho"></div>
+      <div style="display:flex;gap:6px;margin-top:12px">
+        <button class="btn line sm" id="qrBtn">입장 QR 보기</button>
+        <button class="btn line sm" id="linkBtn">입장 링크 복사</button>
+      </div>
+      <div class="qr"><div id="qrbox"></div><p>폰 카메라로 찍으면 바로 이 방에 들어옵니다</p></div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabQ" aria-pressed="true">질문 <span id="qCount"></span></button>
+      <button id="tabA" aria-pressed="false">출석 <span id="aCount"></span></button>
+    </div>
+
+    <div id="paneQ">
+      <div class="panel">
+        <textarea id="qText" maxlength="200" placeholder="궁금한 점을 남겨 주세요 (200자)"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <label style="margin:0;font-weight:400;font-size:13px;color:#6b7280"><input type="checkbox" id="anon" style="width:auto;margin-right:6px">이름 숨기기</label>
+          <span class="muted" id="qLen">0 / 200</span>
+        </div>
+        <button class="btn gold" id="askBtn">질문 올리기</button>
+      </div>
+      <div id="qList"></div>
+      <button class="btn line hidden" id="copyQ">질문 목록 복사</button>
+    </div>
+
+    <div id="paneA" class="hidden">
+      <div class="panel" style="text-align:center">
+        <div class="count" id="attNum">0명</div>
+        <div class="muted">출석했습니다</div>
+        <button class="btn gold" id="attBtn">출석하기</button>
+      </div>
+      <div class="panel" id="attList"></div>
+      <button class="btn line hidden" id="copyA">출석 명단 복사</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, set, get, push, remove, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// Firebase 설정 (웹에 공개되는 값입니다. 데이터 보호는 보안 규칙이 맡습니다)
+const firebaseConfig = {
+  apiKey: "AIzaSyCT7LdbKyPwdobAq7fwZKz72FVy1cqx0uc",
+  authDomain: "class-live-83d6d.firebaseapp.com",
+  databaseURL: "https://class-live-83d6d-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "class-live-83d6d",
+  storageBucket: "class-live-83d6d.firebasestorage.app",
+  messagingSenderId: "976582969401",
+  appId: "1:976582969401:web:7a820a73251c7a1545e5e8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const toast = m => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); };
+const time = ts => { const d = new Date(ts); return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0"); };
+const copy = async t => { try { await navigator.clipboard.writeText(t); toast("복사했어요"); } catch (e) { prompt("아래 내용을 복사하세요", t); } };
+
+let uid = null, code = null, meta = null, isHost = false;
+let questions = {}, likes = {}, attend = {};
+let unsubs = [];
+
+$("myName").value = store.get("cl-name", "");
+
+// 익명 로그인
+onAuthStateChanged(auth, user => {
+  if (user) {
+    uid = user.uid;
+    $("authState").textContent = "연결됨";
+    const q = new URLSearchParams(location.search).get("room");
+    if (q && !code) { $("joinCode").value = q.toUpperCase(); if ($("myName").value.trim()) join(); else $("myName").focus(); }
+  }
+});
+signInAnonymously(auth).catch(e => { $("authState").textContent = "연결 실패: " + e.code; });
+
+onValue(ref(db, ".info/connected"), s => $("offline").classList.toggle("hidden", s.val() !== false));
+
+// 최근 방
+function drawRecent() {
+  const list = store.get("cl-recent", []);
+  $("recentBox").classList.toggle("hidden", !list.length);
+  $("recent").innerHTML = list.map(r => `<a href="?room=${esc(r.code)}">${esc(r.title)}<small>${esc(r.code)}${r.host ? " · 내가 만든 방" : ""}</small></a>`).join("");
+}
+function addRecent(c, title, host) {
+  const list = store.get("cl-recent", []).filter(r => r.code !== c);
+  list.unshift({ code: c, title, host });
+  store.set("cl-recent", list.slice(0, 6));
+}
+drawRecent();
+
+// 방 만들기
+const CH = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const newCode = () => Array.from({ length: 5 }, () => CH[Math.floor(Math.random() * CH.length)]).join("");
+
+$("createBtn").onclick = async () => {
+  const title = $("roomTitle").value.trim();
+  $("createErr").textContent = "";
+  if (!uid) { $("createErr").textContent = "아직 연결 중입니다. 잠시 후 다시 눌러 주세요."; return; }
+  if (!title) { $("roomTitle").focus(); $("createErr").textContent = "수업 이름을 넣어 주세요."; return; }
+  $("createBtn").disabled = true;
+  for (let i = 0; i < 5; i++) {
+    const c = newCode();
+    try {
+      const snap = await get(ref(db, `rooms/${c}/meta`));
+      if (snap.exists()) continue;
+      await set(ref(db, `rooms/${c}/meta`), { title, owner: uid, ts: Date.now() });
+      addRecent(c, title, true);
+      $("createBtn").disabled = false;
+      enter(c);
+      return;
+    } catch (e) { /* 같은 코드가 있으면 다시 시도 */ }
+  }
+  $("createBtn").disabled = false;
+  $("createErr").textContent = "방을 만들지 못했습니다. 다시 눌러 주세요.";
+};
+
+// 방 들어가기
+async function join() {
+  const c = $("joinCode").value.trim().toUpperCase();
+  const name = $("myName").value.trim();
+  $("joinErr").textContent = "";
+  if (!uid) { $("joinErr").textContent = "아직 연결 중입니다. 잠시 후 다시 눌러 주세요."; return; }
+  if (c.length !== 5) { $("joinErr").textContent = "방 코드 5자리를 넣어 주세요."; return; }
+  if (!name) { $("myName").focus(); $("joinErr").textContent = "이름을 넣어 주세요."; return; }
+  store.set("cl-name", name);
+  try {
+    const snap = await get(ref(db, `rooms/${c}/meta`));
+    if (!snap.exists()) { $("joinErr").textContent = "없는 방 코드입니다. 다시 확인해 주세요."; return; }
+    addRecent(c, snap.val().title, snap.val().owner === uid);
+    enter(c);
+  } catch (e) { $("joinErr").textContent = "들어가지 못했습니다: " + e.message; }
+}
+$("joinBtn").onclick = join;
+$("joinCode").addEventListener("input", e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+
+// 방 화면
+function joinUrl(c) { return location.origin + location.pathname + "?room=" + c; }
+
+function enter(c) {
+  code = c;
+  history.replaceState(null, "", "?room=" + c);
+  $("home").classList.add("hidden"); $("room").classList.remove("hidden");
+  $("rCode").textContent = c;
+  $("head").classList.remove("show-qr");
+  if (window.qrcode) { const qr = qrcode(0, "M"); qr.addData(joinUrl(c)); qr.make(); $("qrbox").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+  const base = `rooms/${c}`;
+  unsubs = [
+    onValue(ref(db, base + "/meta"), s => { meta = s.val() || {}; isHost = meta.owner === uid; drawHead(); drawQ(); drawA(); }),
+    onValue(ref(db, base + "/questions"), s => { questions = s.val() || {}; drawQ(); }),
+    onValue(ref(db, base + "/likes"), s => { likes = s.val() || {}; drawQ(); }),
+    onValue(ref(db, base + "/attend"), s => { attend = s.val() || {}; drawA(); })
+  ];
+  showTab("Q");
+  scrollTo(0, 0);
+}
+
+function leave() {
+  unsubs.forEach(u => u()); unsubs = [];
+  code = null; meta = null; questions = {}; likes = {}; attend = {};
+  history.replaceState(null, "", location.pathname);
+  $("room").classList.add("hidden"); $("home").classList.remove("hidden");
+  drawRecent();
+}
+$("leaveBtn").onclick = leave;
+
+function drawHead() {
+  $("rTitle").textContent = meta.title || "";
+  $("roleTag").textContent = isHost ? "강사 화면" : "수강생 화면";
+  $("rWho").textContent = isHost ? "수강생에게 위 코드나 QR을 알려 주세요" : (store.get("cl-name", "") + " 님으로 참여 중");
+  $("copyQ").classList.toggle("hidden", !isHost);
+  $("copyA").classList.toggle("hidden", !isHost);
+}
+
+$("qrBtn").onclick = () => $("head").classList.toggle("show-qr");
+$("linkBtn").onclick = () => copy(joinUrl(code));
+
+function showTab(t) {
+  $("tabQ").setAttribute("aria-pressed", t === "Q"); $("tabA").setAttribute("aria-pressed", t === "A");
+  $("paneQ").classList.toggle("hidden", t !== "Q"); $("paneA").classList.toggle("hidden", t !== "A");
+}
+$("tabQ").onclick = () => showTab("Q");
+$("tabA").onclick = () => showTab("A");
+
+// 질문
+$("qText").addEventListener("input", () => $("qLen").textContent = $("qText").value.length + " / 200");
+$("askBtn").onclick = async () => {
+  const text = $("qText").value.trim();
+  if (!text) { $("qText").focus(); return; }
+  $("askBtn").disabled = true;
+  try {
+    await push(ref(db, `rooms/${code}/questions`), {
+      text, uid, ts: Date.now(),
+      name: $("anon").checked ? "" : store.get("cl-name", "") || (isHost ? "강사" : "")
+    });
+    $("qText").value = ""; $("qLen").textContent = "0 / 200";
+  } catch (e) { toast("올리지 못했습니다"); }
+  $("askBtn").disabled = false;
+};
+
+function drawQ() {
+  const arr = Object.entries(questions).map(([id, q]) => ({ id, ...q, n: Object.keys(likes[id] || {}).length, mine: !!(likes[id] || {})[uid] }));
+  arr.sort((a, b) => (!!a.done - !!b.done) || (b.n - a.n) || (a.ts - b.ts));
+  $("qCount").textContent = arr.length ? arr.length : "";
+  $("qList").innerHTML = arr.length ? arr.map(q => `
+    <div class="q${q.done ? " done" : ""}">
+      <button class="like${q.mine ? " on" : ""}" data-like="${q.id}" aria-label="공감">👍<span>${q.n}</span></button>
+      <div class="body">
+        <div class="text">${esc(q.text)}</div>
+        <div class="meta">
+          <span>${esc(q.name || "익명")} · ${time(q.ts)}</span>
+          ${q.done ? '<span class="badge">답변 완료</span>' : ""}
+          ${isHost ? `<button data-done="${q.id}">${q.done ? "완료 취소" : "답변 완료"}</button>` : ""}
+          ${(isHost || q.uid === uid) ? `<button data-del="${q.id}">삭제</button>` : ""}
+        </div>
+      </div>
+    </div>`).join("") : '<div class="empty">아직 질문이 없습니다. 첫 질문을 남겨 보세요.</div>';
+}
+
+$("qList").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  try {
+    if (b.dataset.like) {
+      const id = b.dataset.like, r = ref(db, `rooms/${code}/likes/${id}/${uid}`);
+      (likes[id] || {})[uid] ? await remove(r) : await set(r, true);
+    } else if (b.dataset.done) {
+      const id = b.dataset.done;
+      await update(ref(db, `rooms/${code}/questions/${id}`), { done: !questions[id].done });
+    } else if (b.dataset.del) {
+      if (!confirm("이 질문을 지울까요?")) return;
+      const id = b.dataset.del;
+      await remove(ref(db, `rooms/${code}/questions/${id}`));
+      if (likes[id]) await remove(ref(db, `rooms/${code}/likes/${id}/${uid}`)).catch(() => {});
+    }
+  } catch (err) { toast("처리하지 못했습니다"); }
+});
+
+$("copyQ").onclick = () => {
+  const arr = Object.entries(questions).map(([id, q]) => ({ ...q, n: Object.keys(likes[id] || {}).length })).sort((a, b) => b.n - a.n || a.ts - b.ts);
+  copy(`[${meta.title}] 질문 ${arr.length}개\n` + arr.map((q, i) => `${i + 1}. ${q.text} (공감 ${q.n}${q.done ? ", 답변 완료" : ""})`).join("\n"));
+};
+
+// 출석
+function drawA() {
+  const arr = Object.values(attend).sort((a, b) => a.ts - b.ts);
+  $("attNum").textContent = arr.length + "명";
+  $("aCount").textContent = arr.length ? arr.length : "";
+  const me = attend[uid];
+  $("attBtn").textContent = me ? `${time(me.ts)}에 출석했습니다` : "출석하기";
+  $("attBtn").disabled = !!me;
+  $("attList").innerHTML = arr.length ? arr.map((a, i) => `<div class="att"><span>${i + 1}. ${esc(a.name)}</span><span class="muted">${time(a.ts)}</span></div>`).join("") : '<div class="empty">아직 출석한 사람이 없습니다.</div>';
+}
+$("attBtn").onclick = async () => {
+  const name = store.get("cl-name", "") || prompt("이름을 입력하세요") || "";
+  if (!name.trim()) return;
+  store.set("cl-name", name.trim());
+  try { await set(ref(db, `rooms/${code}/attend/${uid}`), { name: name.trim().slice(0, 20), ts: Date.now() }); }
+  catch (e) { toast("출석하지 못했습니다"); }
+};
+$("copyA").onclick = () => {
+  const arr = Object.values(attend).sort((a, b) => a.ts - b.ts);
+  copy(`[${meta.title}] 출석 ${arr.length}명\n` + arr.map((a, i) => `${i + 1}\t${a.name}\t${time(a.ts)}`).join("\n"));
+};
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
