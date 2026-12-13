@@ -3,6 +3,8 @@
 (function () {
   var id = (location.pathname.match(/([^\/]+)\.html$/) || [])[1] || '';
   var back = location.pathname.indexOf('/dog/') > -1 ? '../work.html#app-' + id : '../work.html';
+  var tool = location.pathname.match(/\/tool\/([^\/]+)\//); // tool/이름/ 폴더 앱은 한 단계 더 올라가 소개 창으로
+  if (tool) back = '../../work.html#app-' + tool[1];
   var st = document.createElement('style');
   st.textContent = '.app-close{position:fixed;top:12px;right:12px;z-index:50;width:44px;height:44px;border-radius:50%;' +
     'display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#111;' +
